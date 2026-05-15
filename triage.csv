@@ -1,0 +1,10 @@
+ID,Composant,Vulnérabilité,Confiance,Sévérité,Impact,Recommandation,Statut
+V1,APICredsActivity,Activité exportée sans protection — credentials API accessibles directement,Élevée,Critique,Contournement d'authentification — vol de clés API,Définir exported=false ou ajouter permission de niveau signature,À corriger
+V2,APICreds2Activity,Activité exportée sans protection — second jeu de credentials accessibles,Élevée,Critique,Contournement d'authentification — vol de clés API secondaires,Définir exported=false ou ajouter permission de niveau signature,À corriger
+V3,NotesProvider,Content Provider sans permission lecture/écriture — données accessibles librement,Élevée,Critique,Exfiltration complète des notes utilisateur sans authentification,Ajouter readPermission et writePermission + exported=false,À corriger
+V4,NotesProvider,Injection SQL via paramètre --selection non sanitisé,Élevée,Critique,Extraction de schéma base de données — manipulation de données,Utiliser des requêtes paramétrées (PreparedStatement),À corriger
+V5,Application,Flag debuggable=true — débogueur attachable via ADB,Élevée,Élevée,Extraction mémoire — vol de tokens et clés de chiffrement,Définir android:debuggable=false en production,À corriger
+V6,Application,Flag allowBackup=true — sauvegarde complète via ADB sans root,Élevée,Élevée,Extraction base de données et SharedPreferences sans privilèges,Définir android:allowBackup=false,À corriger
+V7,MainActivity,Activité principale exportée sans protection,Moyenne,Moyenne,Lancement direct — contournement du flux d'entrée normal,Définir exported=false si aucun intent externe requis,À surveiller
+V8,Application,targetSdkVersion=23 — API Android 6.0 obsolète,Élevée,Moyenne,Absence des protections de sécurité modernes Android,Mettre à jour targetSdkVersion à 33 minimum,À corriger
+V9,Application,Aucune permission personnalisée définie,Élevée,Élevée,Tous les composants exportés sont accessibles sans restriction,Définir des permissions custom de niveau signature pour les composants sensibles,À corriger
